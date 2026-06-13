@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{SEPSYS-AI: Real-Time Sepsis Early Warning \& ICU Digital Twin Platform}
+\author{SEPSYS-AI Research Team}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present SEPSYS-AI, an advanced production-grade artificial intelligence platform designed to serve as an intelligent ICU copilot and patient digital twin. The system utilizes Temporal Transformers and Long Short-Term Memory (LSTM) networks to predict sepsis, severe sepsis, and septic shock 6-48 hours before clinical onset. Furthermore, we introduce an integrated Multi-task Organ Failure prediction model and a Digital Twin simulation engine for forecasting mortality trajectories and treatment outcomes. 
+\end{abstract}
+
+\section{Introduction}
+Sepsis remains one of the leading causes of mortality in Intensive Care Units (ICUs) worldwide. Early recognition is critical, yet challenging due to the subtle and heterogeneous manifestation of physiological changes.
+
+\section{Methodology}
+\subsection{Data Integration}
+The system ingests high-frequency physiological data streams, including vital signs and laboratory results, aligned with clinical notes and medication administration records.
+
+\subsection{Temporal Deep Learning Architecture}
+We employ a novel Temporal Transformer architecture incorporating Positional Encoding to capture long-range physiological dependencies.
+
+\subsection{Digital Twin Engine}
+A continuous digital twin is instantiated for each ICU patient, enabling causal simulations of interventions such as vasopressor administration or fluid resuscitation.
+
+\section{Results}
+(Pending evaluation on MIMIC-IV and eICU datasets).
+
+\section{Explainable AI and Clinical Decision Support}
+We utilize Integrated Gradients and SHAP to ensure all predictions are inherently transparent to the clinical team, mapping feature importance directly to clinical interventions.
+
+\end{document}

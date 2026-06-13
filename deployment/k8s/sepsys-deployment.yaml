@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sepsys-backend
+  labels:
+    app: sepsys-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: sepsys-backend
+  template:
+    metadata:
+      labels:
+        app: sepsys-backend
+    spec:
+      containers:
+      - name: sepsys-backend
+        image: sepsys-backend:latest
+        imagePullPolicy: Never # Adjust for cloud registry
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1000m"
+          limits:
+            memory: "4Gi"
+            cpu: "2000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sepsys-backend-svc
+spec:
+  selector:
+    app: sepsys-backend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sepsys-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sepsys-frontend
+  template:
+    metadata:
+      labels:
+        app: sepsys-frontend
+    spec:
+      containers:
+      - name: sepsys-frontend
+        image: sepsys-frontend:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sepsys-frontend-svc
+spec:
+  selector:
+    app: sepsys-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
